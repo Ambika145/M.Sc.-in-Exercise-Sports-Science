@@ -7849,3 +7849,122 @@ iframe {
     min-width: 0;
   }
 }
+
+/* ==========================================================================
+   Feedback 14-12 (2): Career heading centred on one line above the cards
+   (all sizes); Who Is This Programme For? as a one-row slider with dots
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+  .career-pathways-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 28px !important;
+  }
+
+  .career-pathways-title {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  .career-pathways-title br {
+    display: none !important;
+  }
+
+  .career-pathways-cards {
+    width: 100% !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* One-row slider on every screen size: 4 cards per view on desktop,
+   3 on small laptops, 2 on tablets, 1 on phones */
+.programme-for-section .programme-for-grid {
+  --pf-gap: 24px;
+  --pf-per-view: 4;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: var(--pf-gap) !important;
+  row-gap: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 44px 2px 12px !important;
+  margin: 0 !important;
+}
+
+.programme-for-section .programme-for-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.programme-for-section .programme-for-card {
+  flex: 0 0 calc((100% - (var(--pf-per-view) - 1) * var(--pf-gap)) / var(--pf-per-view)) !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  scroll-snap-align: start !important;
+  grid-column: auto !important;
+}
+
+.programme-for-dots {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.programme-for-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(26, 35, 126, 0.28);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.programme-for-dot.active {
+  width: 26px;
+  border-radius: 999px;
+  background: #1a237e;
+}
+
+@media screen and (max-width: 1199px) {
+  .programme-for-section .programme-for-grid { --pf-per-view: 3; }
+}
+
+@media screen and (max-width: 991px) {
+  .programme-for-section .programme-for-grid { --pf-per-view: 2; --pf-gap: 18px; }
+}
+
+@media screen and (max-width: 767px) {
+  .programme-for-section .programme-for-grid { --pf-per-view: 1; --pf-gap: 16px; padding-top: 40px !important; }
+  .programme-for-section .programme-for-card { scroll-snap-align: center !important; }
+}
+
+/* Career cards (tablet): same tight icon spacing as mobile */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .career-pathway-card .career-pathway-icon {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 0 10px !important;
+    line-height: 1 !important;
+  }
+
+  .career-pathway-card .career-pathway-icon i {
+    font-size: 32px !important;
+    line-height: 1 !important;
+  }
+
+  .career-pathway-card .career-pathway-card-title {
+    margin-top: 0 !important;
+  }
+}
