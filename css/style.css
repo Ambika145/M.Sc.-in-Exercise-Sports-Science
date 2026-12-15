@@ -8014,3 +8014,27 @@ iframe {
     object-fit: contain !important;
   }
 }
+
+/* Career heading: one line, centred, at every screen size */
+.career-pathways-section .career-pathways-panel .career-pathways-inner .career-pathways-title.career-pathways-title {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+@media screen and (max-width: 359px) {
+  .career-pathways-section .career-pathways-panel .career-pathways-inner .career-pathways-title.career-pathways-title {
+    font-size: 1.4rem !important;
+  }
+}
+
+
+/* Programme-for slider: room below the cards so their shadow is not cut off */
+.programme-for-section .programme-for-grid {
+  padding-bottom: 36px !important;
+}
+
+.programme-for-section .programme-for-dots {
+  margin-top: 0;
+}
