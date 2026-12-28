@@ -228,7 +228,7 @@
 
   function initHeroApply() {
     var applyBtn = document.getElementById('heroApplyNowBtn');
-    var npfTrigger = document.querySelector('.hero-npf-trigger.npfWidget-86a9cceff1e5a85bf6f787455b7997df');
+    var npfTrigger = document.querySelector('.hero-npf-trigger.npfWidget-5464b27a664ee3936a5f4295d583a90a');
     if (!applyBtn) return;
     applyBtn.addEventListener('click', function (e) {
       e.preventDefault();
@@ -236,7 +236,7 @@
         npfTrigger.click();
         return;
       }
-      var fallback = document.querySelector('.npfWidgetButton.npfWidget-86a9cceff1e5a85bf6f787455b7997df');
+      var fallback = document.querySelector('.npfWidgetButton.npfWidget-5464b27a664ee3936a5f4295d583a90a');
       if (fallback) fallback.click();
     });
   }
